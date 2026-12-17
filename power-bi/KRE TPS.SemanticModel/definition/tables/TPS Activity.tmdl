@@ -264,8 +264,7 @@ table 'TPS Activity'
 		mode: import
 		source =
 				let
-				    Source = Access.Database(File.Contents(#"Access Database Path"), [CreateNavigationProperties = false]),
-				    Data = Source{[Item = "TPS_Activity"]}[Data],
+				    Data = #"TPS Access Source"[Activity],
 				    Typed = Table.TransformColumnTypes(Data, {{"snapshot_at_utc", type datetime}, {"requirement_received", type datetime}, {"completion_date", type datetime}, {"agreement_executed_date", type datetime}, {"estimated_agreement_start_date", type datetime}, {"lease_admin_setup_date", type datetime}, {"estimated_occupancy_date", type datetime}, {"closing_date", type datetime}, {"documentation_filed_date", type datetime}, {"created", type datetime}, {"modified", type datetime}, {"sharepoint_id", Int64.Type}, {"cost_estimate", type number}}, "en-US"),
 				    Workstream = Table.AddColumn(Typed, "workstream", each if [activity] = null then "Unclassified" else if [activity] = "Project Management" then "Projects" else "Transactions", type text),
 				    RecordVersion = Table.AddColumn(Workstream, "record_version", each Text.From([sharepoint_id], "en-US") & " / " & DateTime.ToText([snapshot_at_utc], [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]), type text),

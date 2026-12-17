@@ -1,6 +1,8 @@
 # KRE TPS report
 
-Open `KRE TPS.pbip` in Power BI Desktop and keep its `.Report` and `.SemanticModel` folders alongside it. Under **Home → Transform data → Edit parameters**, set **Access Database Path** to the local or Kiewit network path of `KRE TPS Reporting History.accdb`, then refresh. The model reads `TPS_Activity` and `TPS_Snapshots`. It needs the history version of the database with `snapshot_at_utc` and the capture table.
+Open `KRE TPS.pbip` in Power BI Desktop and keep its `.Report` and `.SemanticModel` folders alongside it. Under **Home → Transform data → Edit parameters**, set **Access Database Path** to the full path of your `.accdb` file. Select **OK**, then **Home → Refresh**.
+
+The report accepts `KRE TPS.accdb` with the `KRE Activity Tracker` table as a single capture. **Initial Capture UTC** gives that capture its date and time. The default is the first December 17 capture. When you have a weekly history database, point **Access Database Path** to that file. Its `TPS_Activity` and `TPS_Snapshots` tables supply the timestamps and historical records directly.
 
 ## Report pages
 

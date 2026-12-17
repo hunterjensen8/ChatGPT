@@ -1,4 +1,41 @@
-expression 'Access Database Path' = "C:\KRE\KRE TPS Reporting History.accdb" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression 'Access Database Path' = "C:\KRE\KRE TPS.accdb" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 	lineageTag: 7f653204-dc94-5a06-a943-27302bae075c
 
 	annotation PBI_ResultType = Text
+
+expression 'Initial Capture UTC' = "2026-12-17T21:25:12Z" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 1c302020-8986-5a44-985a-f9d5548c8549
+
+	annotation PBI_ResultType = Text
+
+expression 'TPS Access Source' =
+		let
+		    Source = Access.Database(File.Contents(#"Access Database Path"), [CreateNavigationProperties = false]),
+		    Names = Source[Item],
+		    Activity = if List.Contains(Names, "TPS_Activity") then Source{[Item = "TPS_Activity"]}[Data] else if List.Contains(Names, "KRE Activity Tracker") then Source{[Item = "KRE Activity Tracker"]}[Data] else error "Choose an Access database with a TPS_Activity or KRE Activity Tracker table.",
+		    Renames = {
+		        {"State/Province", "state_province"}, {"City", "city"}, {"Activity", "activity"},
+		        {"Description", "description"}, {"Status", "status"}, {"Requirement Received", "requirement_received"},
+		        {"Completion Date", "completion_date"}, {"Cost Estimate", "cost_estimate"},
+		        {"KRE Primary Contact", "kre_primary_contact"}, {"KRE Secondary Contact", "kre_secondary_contact"},
+		        {"District Contact", "district_contact"}, {"Visual Lease Record #", "visual_lease_record"},
+		        {"District", "district"}, {"Level", "level"}, {"Kiewit Project Name", "kiewit_project_name"},
+		        {"Broker Name", "broker_name"}, {"Bid Cost Estimate", "bid_cost_estimate"},
+		        {"Agreement Executed Date", "agreement_executed_date"}, {"Estimated Agreement Start Date", "estimated_agreement_start_date"},
+		        {"Lease Admin Setup Date", "lease_admin_setup_date"}, {"Estimated Occupancy Date", "estimated_occupancy_date"},
+		        {"Closing Date", "closing_date"}, {"Documentation Filed Date", "documentation_filed_date"},
+		        {"Created By", "created_by"}, {"Created", "created"}, {"Modified", "modified"},
+		        {"ID", "sharepoint_id"}, {"Item Type", "item_type"}, {"Path", "path"}
+		    },
+		    Normalized = Table.RenameColumns(Activity, Renames, MissingField.Ignore),
+		    HasCapture = Table.HasColumns(Normalized, "snapshot_at_utc"),
+		    Baseline = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(#"Initial Capture UTC"), 0)),
+		    WithCapture = if HasCapture then Normalized else Table.AddColumn(Normalized, "snapshot_at_utc", each Baseline, type datetime),
+		    CaptureTable = if List.Contains(Names, "TPS_Snapshots") then Source{[Item = "TPS_Snapshots"]}[Data]
+		        else if HasCapture then Table.Group(WithCapture, {"snapshot_at_utc"}, {{"record_count", each Table.RowCount(_), Int64.Type}})
+		        else #table({"snapshot_at_utc", "record_count"}, {{Baseline, Table.RowCount(WithCapture)}})
+		in
+		    [Activity = WithCapture, Captures = CaptureTable]
+	lineageTag: 29811425-c38e-5e20-877d-3e157a89b9ea
+
+	annotation PBI_ResultType = Record

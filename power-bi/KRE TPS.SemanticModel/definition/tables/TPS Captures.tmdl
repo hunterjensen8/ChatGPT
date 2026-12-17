@@ -25,8 +25,7 @@ table 'TPS Captures'
 		mode: import
 		source =
 				let
-				    Source = Access.Database(File.Contents(#"Access Database Path"), [CreateNavigationProperties = false]),
-				    Data = Source{[Item = "TPS_Snapshots"]}[Data],
+				    Data = #"TPS Access Source"[Captures],
 				    Typed = Table.TransformColumnTypes(Data, {{"snapshot_at_utc", type datetime}, {"record_count", Int64.Type}}),
 				    Latest = List.Max(Typed[snapshot_at_utc], null),
 				    WithFlag = Table.AddColumn(Typed, "latest_capture", each [snapshot_at_utc] = Latest, type logical)
