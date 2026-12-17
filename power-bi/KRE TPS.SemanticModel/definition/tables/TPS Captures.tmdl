@@ -1,0 +1,36 @@
+table 'TPS Captures'
+	lineageTag: 92397646-4954-5719-87c1-8426167e2228
+
+	column 'Captured At UTC'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: 9ead8163-e606-5603-8765-511455e24c53
+		summarizeBy: none
+		sourceColumn: snapshot_at_utc
+
+	column 'Source Row Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 036a0dbe-b143-5dd7-9221-e62b01db2184
+		summarizeBy: none
+		sourceColumn: record_count
+
+	column 'Latest Capture'
+		dataType: boolean
+		lineageTag: 35739ec6-c7be-5ba2-b0e7-a7281867121c
+		summarizeBy: none
+		sourceColumn: latest_capture
+
+	partition 'TPS Captures' = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(File.Contents(#"Access Database Path"), [CreateNavigationProperties = false]),
+				    Data = Source{[Item = "TPS_Snapshots"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"snapshot_at_utc", type datetime}, {"record_count", Int64.Type}}),
+				    Latest = List.Max(Typed[snapshot_at_utc], null),
+				    WithFlag = Table.AddColumn(Typed, "latest_capture", each [snapshot_at_utc] = Latest, type logical)
+				in
+				    WithFlag
+
+	annotation PBI_ResultType = Table

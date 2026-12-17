@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "KRE TPS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "01b5e6f9-8741-5ce6-a2ab-0bacf97118ea"
+  }
+}

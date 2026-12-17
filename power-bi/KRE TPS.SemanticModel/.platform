@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "KRE TPS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f5b11b9-8bc9-55f9-8e46-730825bff695"
+  }
+}

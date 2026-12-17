@@ -1,0 +1,4 @@
+expression 'Access Database Path' = "C:\KRE\KRE TPS Reporting History.accdb" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 7f653204-dc94-5a06-a943-27302bae075c
+
+	annotation PBI_ResultType = Text

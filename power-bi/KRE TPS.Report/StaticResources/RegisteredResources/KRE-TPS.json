@@ -1,0 +1,36 @@
+{
+  "name": "KRE TPS",
+  "dataColors": [
+    "#117B76",
+    "#527B9B",
+    "#BA8039",
+    "#856C91",
+    "#829BA5",
+    "#375371"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#173444",
+  "tableAccent": "#117B76",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#173444"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#173444"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#4D6571"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#173444"
+    }
+  }
+}

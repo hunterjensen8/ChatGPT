@@ -1,0 +1,3 @@
+relationship 5b6a7b6f-7f3a-594a-b413-b66c8218d115
+	fromColumn: 'TPS Activity'.'Captured At UTC'
+	toColumn: 'TPS Captures'.'Captured At UTC'

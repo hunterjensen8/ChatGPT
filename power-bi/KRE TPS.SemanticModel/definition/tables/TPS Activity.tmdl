@@ -1,0 +1,277 @@
+table 'TPS Activity'
+	lineageTag: e30a7196-5609-5b6e-b7dc-bd3b9d78e8d7
+
+	measure 'Records' = COALESCE(COUNTROWS('TPS Activity'), 0)
+		formatString: #,0
+		lineageTag: 3fe8f731-8f27-5e61-a52b-4f89b30476e2
+
+	measure 'Active Records' = CALCULATE([Records], KEEPFILTERS('TPS Activity'[Status] = "Active"))
+		formatString: #,0
+		lineageTag: 9aac6ef5-2543-57dd-b9f6-ea2e930549f2
+
+	measure 'Active Projects' = CALCULATE([Active Records], KEEPFILTERS('TPS Activity'[Workstream] = "Projects"))
+		formatString: #,0
+		lineageTag: 21a44c43-c338-5701-9809-e182815ea6d4
+
+	measure 'Active Transactions' = CALCULATE([Active Records], KEEPFILTERS('TPS Activity'[Workstream] = "Transactions"))
+		formatString: #,0
+		lineageTag: 8e7bbe8b-c074-587e-aa59-6ea319cd7930
+
+	measure 'Active Estimate' = CALCULATE(SUM('TPS Activity'[Cost Estimate]), KEEPFILTERS('TPS Activity'[Status] = "Active"))
+		formatString: #,0
+		lineageTag: 21b2036c-b269-594b-a3c4-182845443ba9
+
+	measure 'Project Estimate' = CALCULATE([Active Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Projects"))
+		formatString: #,0
+		lineageTag: d05d55a8-67c0-5077-ad3e-bfd440250bd7
+
+	measure 'Transaction Estimate' = CALCULATE([Active Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Transactions"))
+		formatString: #,0
+		lineageTag: edb77040-64ee-5f68-a28b-ab4e54cc0985
+
+	measure 'Active With Secondary' = CALCULATE([Active Records], KEEPFILTERS('TPS Activity'[Secondary Contact] <> BLANK()))
+		formatString: #,0
+		lineageTag: 04481126-72c9-5689-90bf-125e14f452cc
+
+	measure 'Average Days Since Received' = AVERAGE('TPS Activity'[Days Since Received])
+		formatString: #,0.0
+		lineageTag: 72383c5e-384a-588e-a5a3-b94ccf582e07
+
+	measure 'Latest Capture Display' = FORMAT(CALCULATE(MAX('TPS Captures'[Captured At UTC]), REMOVEFILTERS('TPS Captures')), "yyyy-mm-dd HH:mm")
+		lineageTag: 9b5cc27a-37bb-509d-9e08-1eef4114fa21
+
+	column 'Captured At UTC'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm:ss
+		lineageTag: f7d2c148-719c-511f-8672-6e2a82d81814
+		summarizeBy: none
+		sourceColumn: snapshot_at_utc
+
+	column 'SharePoint ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a396e2d9-4581-52ef-aef8-d6eb6e3e60e1
+		summarizeBy: none
+		sourceColumn: sharepoint_id
+
+	column 'Activity Type'
+		dataType: string
+		lineageTag: fc58c4c7-b5fe-5846-84d3-9e90c168a68a
+		summarizeBy: none
+		sourceColumn: activity
+
+	column 'Workstream'
+		dataType: string
+		lineageTag: bdc52872-df0f-5892-8453-34b7dec663d0
+		summarizeBy: none
+		sourceColumn: workstream
+
+	column 'Status'
+		dataType: string
+		lineageTag: df3ca686-9913-5ab8-bd2f-fb735a54069e
+		summarizeBy: none
+		sourceColumn: status
+
+	column 'District'
+		dataType: string
+		lineageTag: dfd7d77a-7fff-560a-87d2-5b8799bf6c19
+		summarizeBy: none
+		sourceColumn: district
+
+	column 'City'
+		dataType: string
+		lineageTag: 5f3d17b1-0afd-54db-bd3d-8bef1d05775a
+		summarizeBy: none
+		sourceColumn: city
+
+	column 'State / Province'
+		dataType: string
+		lineageTag: 447a357d-a92c-5102-9ff3-05585b4cd046
+		summarizeBy: none
+		sourceColumn: state_province
+
+	column 'Description'
+		dataType: string
+		lineageTag: 757bf41d-d09e-53a1-896c-ef123c8da011
+		summarizeBy: none
+		sourceColumn: description
+
+	column 'Project Name'
+		dataType: string
+		lineageTag: d3494d4b-0238-5641-9a73-aeb1c530e376
+		summarizeBy: none
+		sourceColumn: kiewit_project_name
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: 89bc5c6d-073e-59bd-9ce1-4f1ca0764878
+		summarizeBy: none
+		sourceColumn: kre_primary_contact
+
+	column 'Secondary Contact'
+		dataType: string
+		lineageTag: e4291a62-1ab1-5af2-8515-12b696fd8385
+		summarizeBy: none
+		sourceColumn: kre_secondary_contact
+
+	column 'District Contact'
+		dataType: string
+		lineageTag: 1b83c6c8-6c3d-5be7-adfa-74f59d035595
+		summarizeBy: none
+		sourceColumn: district_contact
+
+	column 'Visual Lease Record'
+		dataType: string
+		lineageTag: 3ecf9921-90bd-5fd2-b168-c816e7fcccbc
+		summarizeBy: none
+		sourceColumn: visual_lease_record
+
+	column 'Cost Estimate'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6a0340f2-cc92-5e43-af2d-8209c4408e4e
+		summarizeBy: none
+		sourceColumn: cost_estimate
+
+	column 'Bid Cost Estimate'
+		dataType: string
+		lineageTag: b1fc0ea2-4415-50c4-b7d8-89b18d3cbd63
+		summarizeBy: none
+		sourceColumn: bid_cost_estimate
+
+	column 'Requirement Received'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 355152ba-e4ad-5d25-a96c-c7b6e0b6e510
+		summarizeBy: none
+		sourceColumn: requirement_received
+
+	column 'Completion Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 451cd0e8-6baa-556f-ad34-c7cd467b6c39
+		summarizeBy: none
+		sourceColumn: completion_date
+
+	column 'Agreement Executed'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5979fc6e-5cfd-5155-a35c-a3b15e7d618b
+		summarizeBy: none
+		sourceColumn: agreement_executed_date
+
+	column 'Estimated Agreement Start'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 496fd3f6-e8ea-5058-95bd-432bdc7f3d82
+		summarizeBy: none
+		sourceColumn: estimated_agreement_start_date
+
+	column 'Lease Admin Setup'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e19aa47f-8549-5de7-83ee-67d96ec5deaf
+		summarizeBy: none
+		sourceColumn: lease_admin_setup_date
+
+	column 'Estimated Occupancy'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 6db7cb60-8e70-559e-bf35-47133b88c82e
+		summarizeBy: none
+		sourceColumn: estimated_occupancy_date
+
+	column 'Closing Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 54cfb87e-8eca-5db8-a66e-8a25481196a9
+		summarizeBy: none
+		sourceColumn: closing_date
+
+	column 'Documentation Filed'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 34ce2a09-7697-53fe-9841-9ea5b9070e6b
+		summarizeBy: none
+		sourceColumn: documentation_filed_date
+
+	column 'SharePoint Created'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: cecd6159-7a37-5e46-8906-4a68953e3a0d
+		summarizeBy: none
+		sourceColumn: created
+
+	column 'SharePoint Modified'
+		dataType: dateTime
+		formatString: yyyy-MM-dd HH:mm
+		lineageTag: 4274cafa-c108-5552-868b-ecd7552f446c
+		summarizeBy: none
+		sourceColumn: modified
+
+	column 'Level'
+		dataType: string
+		lineageTag: be373ea1-2a78-541f-bc0a-e3ebba9a651c
+		summarizeBy: none
+		sourceColumn: level
+
+	column 'Broker Name'
+		dataType: string
+		lineageTag: a2344a12-c469-5ab0-bf02-74381d0ee61a
+		summarizeBy: none
+		sourceColumn: broker_name
+
+	column 'Created By'
+		dataType: string
+		lineageTag: d63b452e-180d-5af8-bbe0-731f14adbbfc
+		summarizeBy: none
+		sourceColumn: created_by
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: 6ad7cf7a-389f-5291-9f60-54444429656c
+		summarizeBy: none
+		sourceColumn: item_type
+
+	column 'SharePoint Path'
+		dataType: string
+		isHidden
+		lineageTag: 98013ecb-6266-5170-90bd-c89f5622033b
+		summarizeBy: none
+		sourceColumn: path
+
+	column 'Record Version'
+		dataType: string
+		lineageTag: c7318186-8134-5894-a1fe-77be8cf18c94
+		summarizeBy: none
+		sourceColumn: record_version
+
+	column 'SharePoint Item'
+		dataType: string
+		dataCategory: WebUrl
+		lineageTag: c83deac8-31a8-5732-aad6-5ff96ab964e3
+		summarizeBy: none
+		sourceColumn: sharepoint_item
+
+	column 'Days Since Received'
+		dataType: int64
+		formatString: 0
+		lineageTag: b7d0b370-4378-5007-b77a-a53d200ea05f
+		summarizeBy: none
+		sourceColumn: days_since_received
+
+	partition 'TPS Activity' = m
+		mode: import
+		source =
+				let
+				    Source = Access.Database(File.Contents(#"Access Database Path"), [CreateNavigationProperties = false]),
+				    Data = Source{[Item = "TPS_Activity"]}[Data],
+				    Typed = Table.TransformColumnTypes(Data, {{"snapshot_at_utc", type datetime}, {"requirement_received", type datetime}, {"completion_date", type datetime}, {"agreement_executed_date", type datetime}, {"estimated_agreement_start_date", type datetime}, {"lease_admin_setup_date", type datetime}, {"estimated_occupancy_date", type datetime}, {"closing_date", type datetime}, {"documentation_filed_date", type datetime}, {"created", type datetime}, {"modified", type datetime}, {"sharepoint_id", Int64.Type}, {"cost_estimate", type number}}, "en-US"),
+				    Workstream = Table.AddColumn(Typed, "workstream", each if [activity] = null then "Unclassified" else if [activity] = "Project Management" then "Projects" else "Transactions", type text),
+				    RecordVersion = Table.AddColumn(Workstream, "record_version", each Text.From([sharepoint_id], "en-US") & " / " & DateTime.ToText([snapshot_at_utc], [Format = "yyyy-MM-dd HH:mm:ss", Culture = "en-US"]), type text),
+				    ItemLink = Table.AddColumn(RecordVersion, "sharepoint_item", each "https://portal.kiewit.com/sites/RealEstate/Lists/KRE%20Activity%20Tracking/DispForm.aspx?ID=" & Text.From([sharepoint_id], "en-US"), type text),
+				    Age = Table.AddColumn(ItemLink, "days_since_received", each if [requirement_received] = null or Date.From([requirement_received]) > Date.From([snapshot_at_utc]) then null else Duration.Days(Date.From([snapshot_at_utc]) - Date.From([requirement_received])), Int64.Type)
+				in
+				    Age
+
+	annotation PBI_ResultType = Table
