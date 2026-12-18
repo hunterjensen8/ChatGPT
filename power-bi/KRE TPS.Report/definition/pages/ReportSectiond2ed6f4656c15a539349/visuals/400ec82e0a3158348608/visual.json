@@ -52,6 +52,20 @@
                       "Entity": "TPS Activity"
                     }
                   },
+                  "Property": "Completion Reporting Date"
+                }
+              },
+              "queryRef": "TPS Activity.Completion Reporting Date",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TPS Activity"
+                    }
+                  },
                   "Property": "Agreement Executed"
                 }
               },
@@ -127,7 +141,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E8F0F1'"
+                      "Value": "'#F8E9AD'"
                     }
                   }
                 }
@@ -138,7 +152,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }
@@ -176,7 +190,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DEE7EA'"
+                      "Value": "'#E3DFD0'"
                     }
                   }
                 }
@@ -200,7 +214,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }
@@ -291,7 +305,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }
@@ -322,7 +336,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DEE7EA'"
+                      "Value": "'#E3DFD0'"
                     }
                   }
                 }

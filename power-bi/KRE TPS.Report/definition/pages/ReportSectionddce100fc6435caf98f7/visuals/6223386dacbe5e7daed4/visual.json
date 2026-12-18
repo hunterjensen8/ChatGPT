@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Active workload by primary contact",
+                    "value": "Active workload by primary manager",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -37,7 +37,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#CEE0E5"
+                      "color": "#FBD350"
                     }
                   }
                 ]
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }

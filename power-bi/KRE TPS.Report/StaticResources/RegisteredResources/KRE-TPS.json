@@ -1,36 +1,36 @@
 {
-  "name": "KRE TPS",
+  "name": "Kiewit Real Estate",
   "dataColors": [
-    "#117B76",
-    "#527B9B",
-    "#BA8039",
-    "#856C91",
-    "#829BA5",
-    "#375371"
+    "#F1B814",
+    "#252421",
+    "#B28416",
+    "#786C45",
+    "#B7A063",
+    "#59554D"
   ],
   "background": "#FFFFFF",
-  "foreground": "#173444",
-  "tableAccent": "#117B76",
+  "foreground": "#191817",
+  "tableAccent": "#E5A900",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 12,
-      "color": "#173444"
+      "color": "#191817"
     },
     "header": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 10,
-      "color": "#173444"
+      "color": "#191817"
     },
     "label": {
       "fontFace": "Segoe UI",
       "fontSize": 10,
-      "color": "#4D6571"
+      "color": "#554E38"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 26,
-      "color": "#173444"
+      "color": "#191817"
     }
   }
 }

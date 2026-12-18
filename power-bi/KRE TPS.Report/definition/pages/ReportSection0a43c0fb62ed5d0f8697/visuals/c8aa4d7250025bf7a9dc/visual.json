@@ -20,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Transactions & projects",
+                    "value": "Kiewit Real Estate  |  Transactions & projects",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "24pt",
@@ -33,11 +33,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Latest SharePoint capture  |  Filter activity or select a chart to see the underlying records",
+                    "value": "Completed date uses Completion Date, then Agreement Executed, then Modified.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",
-                      "color": "#CEE0E5"
+                      "color": "#FBD350"
                     }
                   }
                 ]
@@ -63,7 +63,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }

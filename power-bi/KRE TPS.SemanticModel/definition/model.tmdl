@@ -5,9 +5,10 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Access Database Path","Initial Capture UTC","TPS Access Source","TPS Captures","TPS Activity"]
+annotation PBI_QueryOrder = ["Access Database Path","Initial Capture UTC","TPS Access Source","TPS Captures","TPS Activity","TPS Completion Dates"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table 'TPS Captures'
 ref table 'TPS Activity'
+ref table 'TPS Completion Dates'

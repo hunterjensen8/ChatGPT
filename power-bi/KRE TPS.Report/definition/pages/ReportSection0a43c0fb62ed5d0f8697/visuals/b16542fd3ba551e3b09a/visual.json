@@ -3,9 +3,9 @@
   "name": "b16542fd3ba551e3b09a",
   "position": {
     "x": 572,
-    "y": 324,
+    "y": 438,
     "width": 840,
-    "height": 234,
+    "height": 232,
     "z": 12000,
     "tabOrder": 12000
   },
@@ -118,7 +118,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#117B76'"
+                      "Value": "'#DDA700'"
                     }
                   }
                 }
@@ -182,7 +182,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#173444'"
+                      "Value": "'#191817'"
                     }
                   }
                 }
@@ -213,7 +213,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#DEE7EA'"
+                      "Value": "'#E3DFD0'"
                     }
                   }
                 }

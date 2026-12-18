@@ -22,12 +22,55 @@ table 'TPS Activity'
 		lineageTag: 21b2036c-b269-594b-a3c4-182845443ba9
 
 	measure 'Project Estimate' = CALCULATE([Active Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Projects"))
-		formatString: #,0
+		formatString: $#,0
 		lineageTag: d05d55a8-67c0-5077-ad3e-bfd440250bd7
 
 	measure 'Transaction Estimate' = CALCULATE([Active Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Transactions"))
-		formatString: #,0
+		formatString: $#,0
 		lineageTag: edb77040-64ee-5f68-a28b-ab4e54cc0985
+
+	measure 'Completed Records' =
+			CALCULATE(
+			    [Records],
+			    KEEPFILTERS('TPS Activity'[Status] = "Completed"),
+			    KEEPFILTERS(TREATAS(VALUES('TPS Completion Dates'[Date]), 'TPS Activity'[Completion Reporting Date]))
+			)
+		formatString: #,0
+		lineageTag: a0a184cc-4544-538b-92e1-af0da805fbe3
+
+	measure 'Completed Estimate' =
+			CALCULATE(
+			    COALESCE(SUM('TPS Activity'[Cost Estimate]), 0),
+			    KEEPFILTERS('TPS Activity'[Status] = "Completed"),
+			    KEEPFILTERS(TREATAS(VALUES('TPS Completion Dates'[Date]), 'TPS Activity'[Completion Reporting Date]))
+			)
+		formatString: $#,0
+		lineageTag: 58d522f1-6098-5eb9-a198-c62bae700fda
+
+	measure 'Completed Projects' = CALCULATE([Completed Records], KEEPFILTERS('TPS Activity'[Workstream] = "Projects"))
+		formatString: #,0
+		lineageTag: 81ea8d7b-2019-5084-9321-f204cf4cfe57
+
+	measure 'Completed Project Estimate' = CALCULATE([Completed Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Projects"))
+		formatString: $#,0
+		lineageTag: c1109103-5888-54e2-a65f-e47daae62d91
+
+	measure 'Completed Transactions' = CALCULATE([Completed Records], KEEPFILTERS('TPS Activity'[Workstream] = "Transactions"))
+		formatString: #,0
+		lineageTag: 6ef78a19-01ee-528b-9c42-2cba1126d772
+
+	measure 'Completed Transaction Estimate' = CALCULATE([Completed Estimate], KEEPFILTERS('TPS Activity'[Workstream] = "Transactions"))
+		formatString: $#,0
+		lineageTag: 04eb3d85-f1f6-560e-932b-4cbe587ec4bd
+
+	measure 'Visible Activity Records' =
+			IF(
+			    ISFILTERED('TPS Completion Dates'[Date]) && SELECTEDVALUE('TPS Activity'[Status]) = "Completed",
+			    [Completed Records],
+			    [Records]
+			)
+		isHidden
+		lineageTag: 1c11ea45-9d94-55b0-a2a8-e60b7e35d4ce
 
 	measure 'Active With Secondary' = CALCULATE([Active Records], KEEPFILTERS('TPS Activity'[Secondary Contact] <> BLANK()))
 		formatString: #,0
@@ -259,6 +302,13 @@ table 'TPS Activity'
 		lineageTag: b7d0b370-4378-5007-b77a-a53d200ea05f
 		summarizeBy: none
 		sourceColumn: days_since_received
+
+	column 'Completion Reporting Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 3a879207-9e9a-5143-96f6-72f18b2dcc9c
+		summarizeBy: none
+		sourceColumn: completion_reporting_date
 
 	partition 'TPS Activity' = m
 		mode: import

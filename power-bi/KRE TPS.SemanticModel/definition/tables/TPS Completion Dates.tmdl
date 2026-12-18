@@ -1,0 +1,29 @@
+table 'TPS Completion Dates'
+	lineageTag: 0a74b738-81d2-54d8-af27-6a61f37222ad
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5c927bd3-48ad-506f-8fb4-bf71628c9df2
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'TPS Completion Dates' = m
+		mode: import
+		source =
+				let
+				    Source = #"TPS Access Source",
+				    Completed = Table.SelectRows(Source[Activity], each [status] = "Completed"),
+				    Recorded = List.RemoveNulls(Completed[completion_reporting_date]),
+				    CaptureDates = List.Transform(Source[Captures][snapshot_at_utc], Date.From),
+				    LatestCapture = List.Max(CaptureDates, Date.From(DateTimeZone.FixedUtcNow())),
+				    Start = List.Min(Recorded & {Date.StartOfYear(LatestCapture)}),
+				    Finish = List.Max(Recorded & {LatestCapture}),
+				    Dates = List.Dates(Start, Duration.Days(Finish - Start) + 1, #duration(1, 0, 0, 0)),
+				    Result = Table.TransformColumnTypes(Table.FromList(Dates, Splitter.SplitByNothing(), {"date"}), {{"date", type date}})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

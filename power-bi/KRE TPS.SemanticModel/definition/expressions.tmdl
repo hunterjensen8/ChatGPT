@@ -31,11 +31,16 @@ expression 'TPS Access Source' =
 		    HasCapture = Table.HasColumns(Normalized, "snapshot_at_utc"),
 		    Baseline = DateTimeZone.RemoveZone(DateTimeZone.SwitchZone(DateTimeZone.FromText(#"Initial Capture UTC"), 0)),
 		    WithCapture = if HasCapture then Normalized else Table.AddColumn(Normalized, "snapshot_at_utc", each Baseline, type datetime),
+		    WithCompletionDate = Table.AddColumn(WithCapture, "completion_reporting_date", each
+		        if [status] <> "Completed" then null
+		        else if [completion_date] <> null then Date.From([completion_date])
+		        else if [agreement_executed_date] <> null then Date.From([agreement_executed_date])
+		        else Date.From([modified]), type nullable date),
 		    CaptureTable = if List.Contains(Names, "TPS_Snapshots") then Source{[Item = "TPS_Snapshots"]}[Data]
 		        else if HasCapture then Table.Group(WithCapture, {"snapshot_at_utc"}, {{"record_count", each Table.RowCount(_), Int64.Type}})
 		        else #table({"snapshot_at_utc", "record_count"}, {{Baseline, Table.RowCount(WithCapture)}})
 		in
-		    [Activity = WithCapture, Captures = CaptureTable]
+		    [Activity = WithCompletionDate, Captures = CaptureTable]
 	lineageTag: 29811425-c38e-5e20-877d-3e157a89b9ea
 
 	annotation PBI_ResultType = Record
