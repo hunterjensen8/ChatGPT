@@ -29,18 +29,6 @@
                     }
                   }
                 ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Completed date uses Completion Date, then Agreement Executed, then Modified.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "10pt",
-                      "color": "#FBD350"
-                    }
-                  }
-                ]
               }
             ]
           }

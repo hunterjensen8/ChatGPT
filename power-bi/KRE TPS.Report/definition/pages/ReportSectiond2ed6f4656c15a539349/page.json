@@ -35,7 +35,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "RecordVersionFilter",
+        "name": "SharePointItemID",
         "field": {
           "Column": {
             "Expression": {
@@ -43,26 +43,26 @@
                 "Entity": "TPS Activity"
               }
             },
-            "Property": "Record Version"
+            "Property": "SharePoint ID"
           }
         },
         "type": "Categorical",
-        "howCreated": "Drillthrough",
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "requireSingleSelect": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
+        "howCreated": "Drillthrough"
+      },
+      {
+        "name": "ActivityCaptureTime",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "TPS Activity"
               }
-            }
-          ]
-        }
+            },
+            "Property": "Captured At UTC"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
       }
     ]
   },
@@ -72,8 +72,8 @@
     "acceptsFilterContext": "None",
     "parameters": [
       {
-        "name": "RecordVersion",
-        "boundFilter": "RecordVersionFilter",
+        "name": "Param_SharePointItemID",
+        "boundFilter": "SharePointItemID",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -81,10 +81,23 @@
                 "Entity": "TPS Activity"
               }
             },
-            "Property": "Record Version"
+            "Property": "SharePoint ID"
           }
-        },
-        "qnaSingleSelectRequired": true
+        }
+      },
+      {
+        "name": "Param_ActivityCaptureTime",
+        "boundFilter": "ActivityCaptureTime",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "TPS Activity"
+              }
+            },
+            "Property": "Captured At UTC"
+          }
+        }
       }
     ]
   }

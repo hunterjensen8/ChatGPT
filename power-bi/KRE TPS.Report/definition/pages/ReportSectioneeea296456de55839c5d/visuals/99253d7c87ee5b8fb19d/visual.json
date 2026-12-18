@@ -3,9 +3,9 @@
   "name": "99253d7c87ee5b8fb19d",
   "position": {
     "x": 28,
-    "y": 512,
+    "y": 552,
     "width": 1384,
-    "height": 362,
+    "height": 322,
     "z": 7000,
     "tabOrder": 7000
   },
@@ -24,10 +24,10 @@
                       "Entity": "TPS Activity"
                     }
                   },
-                  "Property": "Record Version"
+                  "Property": "SharePoint ID"
                 }
               },
-              "queryRef": "TPS Activity.Record Version",
+              "queryRef": "TPS Activity.SharePoint ID",
               "active": true
             },
             {
@@ -300,7 +300,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Captured records  |  Right-click to open Record Detail'"
+                  "Value": "'Captured records'"
                 }
               }
             },

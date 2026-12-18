@@ -3,9 +3,9 @@
   "name": "30b6398788055037be75",
   "position": {
     "x": 28,
-    "y": 684,
+    "y": 724,
     "width": 1384,
-    "height": 308,
+    "height": 268,
     "z": 13000,
     "tabOrder": 13000
   },
@@ -24,10 +24,10 @@
                       "Entity": "TPS Activity"
                     }
                   },
-                  "Property": "Record Version"
+                  "Property": "SharePoint ID"
                 }
               },
-              "queryRef": "TPS Activity.Record Version",
+              "queryRef": "TPS Activity.SharePoint ID",
               "active": true
             },
             {
@@ -140,6 +140,20 @@
                 }
               },
               "queryRef": "TPS Activity.Cost Estimate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TPS Activity"
+                    }
+                  },
+                  "Property": "Captured At UTC"
+                }
+              },
+              "queryRef": "TPS Activity.Captured At UTC",
               "active": true
             }
           ]
@@ -328,7 +342,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Activity records  |  Right-click a row and choose Drill through → Record Detail'"
+                  "Value": "'Activity records'"
                 }
               }
             },

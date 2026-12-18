@@ -3,9 +3,9 @@
   "name": "b0c4eba288d1577f9966",
   "position": {
     "x": 28,
-    "y": 634,
+    "y": 674,
     "width": 1384,
-    "height": 240,
+    "height": 200,
     "z": 8000,
     "tabOrder": 8000
   },
@@ -24,10 +24,10 @@
                       "Entity": "TPS Activity"
                     }
                   },
-                  "Property": "Record Version"
+                  "Property": "SharePoint ID"
                 }
               },
-              "queryRef": "TPS Activity.Record Version",
+              "queryRef": "TPS Activity.SharePoint ID",
               "active": true
             },
             {
@@ -112,6 +112,20 @@
                 }
               },
               "queryRef": "TPS Activity.Cost Estimate",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "TPS Activity"
+                    }
+                  },
+                  "Property": "Captured At UTC"
+                }
+              },
+              "queryRef": "TPS Activity.Captured At UTC",
               "active": true
             }
           ]
@@ -300,7 +314,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Active records  |  Right-click to open Record Detail'"
+                  "Value": "'Active records'"
                 }
               }
             },

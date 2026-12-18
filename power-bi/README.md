@@ -6,10 +6,10 @@ The report accepts `KRE TPS.accdb` with the `KRE Activity Tracker` table as a si
 
 ## Report pages
 
-- **TPS Overview** uses Kiewit black and gold and shows counts and cost estimates for active and completed projects and transactions. The **Primary manager** slicer uses the KRE Primary Contact field. Set both ends of the **Completion date range** to focus the completed cards and completed rows in the record list. Active items use the latest capture. Select a status or activity bar to filter the record list, then open an individual record with **Drill through → Record Detail**.
+- **TPS Overview** uses Kiewit black and gold and shows counts and cost estimates for active and completed projects and transactions. The **Primary manager** slicer shows names from KRE Primary Contact without the SharePoint lookup numbers. Type the start and end dates in **Completion date range** to focus the completed cards and completed rows in the record list. Active items use the latest capture. Select a status or activity bar to filter the record list.
 - **Manager Workload** uses the KRE Primary Contact field and shows active items, cost estimates, average days since the requirement was received, and items with a secondary contact. Missing or future received dates are excluded from the age calculation.
 - **Weekly History** compares captured records by date and status. Each data point is a full capture of the list for that time. Select a capture to filter the record list.
-- **Record Detail** opens by right-clicking a record and selecting **Drill through → Record Detail**. The drillthrough uses the SharePoint ID plus capture time so a historical row opens the correct version. The SharePoint link opens the item as it exists today.
+- **Record Detail** opens when you select one row and use **Open record** above the table. In Power BI Desktop edit mode, Ctrl-click the button. The drillthrough uses the SharePoint ID and capture time so a historical row opens the version you selected. The SharePoint link opens the item as it exists today.
 
 ## Metric definitions
 
